@@ -1,0 +1,20 @@
+# Environment used for all experiments (Google Colab, T4 GPU), Python 3.11
+# Install (see ELEC6661_Final_Project.ipynb, section 3):
+#   uv venv --python 3.11 /content/py311
+#   uv pip install --python /content/py311/bin/python torch==2.5.0 torchvision==0.20.0 --index-url https://download.pytorch.org/whl/cu124
+#   uv pip install --python /content/py311/bin/python "natten==0.17.5+torch250cu124" -f https://whl.natten.org
+#   uv pip install --python /content/py311/bin/python -r requirements_colab.txt
+# MedViT.py must be the version from upstream commit 4a9e517 (the notebooks check it out automatically).
+torch==2.5.0
+torchvision==0.20.0
+natten==0.17.5+torch250cu124
+timm==1.0.15
+einops
+medmnist==3.0.2
+numpy
+pandas
+scikit-learn
+scikit-image
+tqdm
+pillow
+gdown

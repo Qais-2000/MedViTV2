@@ -5,6 +5,8 @@ Muhammad Qais Arshad · Mohammad Mohibul Haque · Ifthakhar Parvez Prothoy
 
 📄 **Project page (report):** https://qais-2000.github.io/MedViTV2/
 
+📓 **Main Colab notebook:** [`ELEC6661_Final_Project.ipynb`](https://colab.research.google.com/github/Qais-2000/MedViTV2/blob/main/ELEC6661_Final_Project.ipynb) (abstract, modifications, results, discussion, and runnable code)
+
 This repository is a fork of [MedViTV2](https://github.com/Omid-Nejati/MedViTV2) (via [IMPACT-L/MedViTV2](https://github.com/IMPACT-L/MedViTV2)). We ask whether **class-weighted cross-entropy** or **focal loss** helps MedViT-tiny detect rare skin lesion classes on DermaMNIST, and what it costs in precision and overall accuracy.
 
 ## Main result (test set, mean ± std over 3 seeds)
@@ -21,6 +23,8 @@ Weighted CE improves rare-class recall but lowers precision and overall accuracy
 
 | File | Purpose |
 |---|---|
+| `ELEC6661_Final_Project.ipynb` | **Main notebook**: abstract, proposed modifications, reproduction of the original result, training, experimental results and discussion. |
+| `requirements_colab.txt` | Exact package versions used (Python 3.11, PyTorch 2.5.0, NATTEN 0.17.5). |
 | `train.py` | Shared training script. Same model/augmentation/optimizer as the original repo; only the loss changes. Best epoch chosen on the **validation** set; test set used once. Resumes after Colab disconnects. |
 | `losses.py` | Class-weighted cross-entropy (inverse / square-root weights) and focal loss. |
 | `train_runs.ipynb` | Colab notebook to run one experiment (choose loss, setting and seed). |
@@ -30,6 +34,7 @@ Weighted CE improves rare-class recall but lowers precision and overall accuracy
 
 ## How to reproduce
 
+0. Easiest: open [`ELEC6661_Final_Project.ipynb`](https://colab.research.google.com/github/Qais-2000/MedViTV2/blob/main/ELEC6661_Final_Project.ipynb) in Colab (T4 GPU) and run it top to bottom. The steps below do the same with separate notebooks.
 1. Open `smoke_test_medvit_dermamnist.ipynb` in Google Colab (T4 GPU) to verify the environment.
 2. Open `train_runs.ipynb`, run Cells 1–3 (sets up Python 3.11, PyTorch 2.5.0 + CUDA 12.4, NATTEN 0.17.5 and this repository), then in Cell 4 choose:
    - `LOSS = "ce"`, `"weighted"` or `"focal"`
